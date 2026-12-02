@@ -1,0 +1,31 @@
+name: CI                          # (workflow'un adı, Actions sekmesinde görünür)
+
+on:                               # (NE ZAMAN çalışsın?)
+  push:
+    branches: [main]              # (main'e kod gelince)
+  pull_request:                   # (PR açılınca veya PR'a yeni commit gelince)
+  workflow_dispatch:              # (Actions sekmesinden elle çalıştırmak için düğme ekler)
+
+jobs:
+  backend:                        # (job'ın kimliği)
+    name: Backend testleri        # (ekranda görünecek ad)
+    runs-on: ubuntu-latest        # (GitHub'ın Linux makinesinde çalış)
+
+    defaults:
+      run:
+        working-directory: backend   # (tüm komutlar backend klasöründe çalışsın)
+
+    steps:
+      - name: Kodu indir
+        uses: actions/checkout@v4    # (hazır action: repoyu boş makineye indirir)
+
+      - name: Python kur
+        uses: actions/setup-python@v5   # (hazır action: Python kurar)
+        with:
+          python-version: "3.12"     # (senin bilgisayarındakiyle aynı sürüm)
+
+      - name: Paketleri kur
+        run: pip install -r requirements-dev.txt   # (uygulama + test paketlerini kurar)
+
+      - name: Testleri çalıştır
+        run: python -m pytest -v     # (bilgisayarında çalıştırdığın komutun aynısı)
