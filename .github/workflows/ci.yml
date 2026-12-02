@@ -1,11 +1,17 @@
 name: CI # (workflow'un adı, Actions sekmesinde görünür)
 
-on: # (NE ZAMAN çalışsın?)
+on:
   push:
     branches: [main] # (main'e kod gelince)
-  pull_request: # (PR açılınca veya PR'a yeni commit gelince)
-  workflow_dispatch: # (Actions sekmesinden elle çalıştırmak için düğme ekler)
-
+    paths: # (ama sadece bu dosyalar değiştiyse)
+      - "backend/**"
+      - ".github/workflows/**"
+  pull_request:
+    branches: [main] # (sadece main'e açılan PR'larda)
+    paths:
+      - "backend/**"
+      - ".github/workflows/**"
+  workflow_dispatch: # (elle çalıştırma, değişmedi)
 jobs:
   backend: # (job'ın kimliği)
     name: Backend testleri # (ekranda görünecek ad)
