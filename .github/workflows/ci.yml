@@ -35,4 +35,4 @@ jobs:
         run: pip install -r requirements-dev.txt # (uygulama + test paketlerini kurar)
 
       - name: Testleri çalıştır
-        run: python -m pytest -v # (bilgisayarında çalıştırdığın komutun aynısı)
+        run: python -m pytest -v # (bilgisayarında çalıştırdığımız komutun aynısı)
